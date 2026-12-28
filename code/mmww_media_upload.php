@@ -190,6 +190,9 @@ class MMWWMedia {
       $metadata              = array_merge( $metadata, $pdfmeta );
     }
     if ( isset( $metadata['image_meta'] ) && is_array( $metadata['image_meta'] ) ) {
+      if ( ! function_exists( 'wp_read_image_metadata' ) ) {
+        require_once ABSPATH . 'wp-admin/includes/image.php';
+      }
       $new_image_meta         = wp_read_image_metadata( $file );
       $new_image_meta         = is_array( $new_image_meta ) ? $new_image_meta : array();
       $metadata['image_meta'] = array_merge( $metadata['image_meta'], $new_image_meta );

@@ -8,6 +8,9 @@ class MMWWEXIFReader {
     if ( is_array( $init ) ) {
       $this->exif = $init;
     } else {
+      if ( ! function_exists( 'wp_read_image_metadata' ) ) {
+        require_once ABSPATH . 'wp-admin/includes/image.php';
+      }
       $this->wpmeta = wp_read_image_metadata( $init );
       // fetch additional info from exif if available
       if ( function_exists( 'exif_read_data' ) ) {
